@@ -1372,10 +1372,15 @@ document.addEventListener('DOMContentLoaded', function () {
     window.openLightbox = openLightbox;
 
 
-    beginButton.addEventListener('click', function() {
-        welcomeScreen.style.display='none';document.getElementById('app-shell').inert=false;document.getElementById('app-shell').removeAttribute('aria-hidden');document.getElementById('atlas-toggle').hidden=false;initializeMap();return;
+    if (beginButton && welcomeScreen) {
+        beginButton.addEventListener('click', function() {
+            welcomeScreen.style.display='none';document.getElementById('app-shell').inert=false;document.getElementById('app-shell').removeAttribute('aria-hidden');document.getElementById('atlas-toggle').hidden=false;initializeMap();return;
 
-    });
+        });
+    } else {
+        // No welcome overlay in this build: enter the app directly.
+        document.getElementById('app-shell').inert=false;document.getElementById('app-shell').removeAttribute('aria-hidden');document.getElementById('atlas-toggle').hidden=false;initializeMap();
+    }
 
     function initializeMap() {
         const loader = document.getElementById('loader');
@@ -1450,8 +1455,11 @@ document.addEventListener('DOMContentLoaded', function () {
         continents.forEach(c=>{const button=document.createElement('button');button.type='button';button.textContent=c.name;button.dataset.continent=c.name;button.addEventListener('click',()=>ExplorationManager.startExploration(c));document.getElementById('continent-choices').appendChild(button)});
         document.getElementById('reset-map').onclick=()=>{map.stop();closeUI()};
         document.getElementById('theme-toggle').onclick=e=>{document.body.classList.toggle('dark');e.target.textContent=document.body.classList.contains('dark')?'Light UI':'Dark UI'};
-        document.getElementById('motion-toggle').textContent=motion?'Pause motion':'Play motion';
-        document.getElementById('motion-toggle').onclick=e=>{motion=!motion;document.body.classList.toggle('motion-paused',!motion);if(!motion){map.stop();ParticleSystem.stop()}else if(ExplorationManager.currentContinent)ParticleSystem.start(ExplorationManager.currentContinent.name);e.target.textContent=motion?'Pause motion':'Play motion'};
+        const motionToggle = document.getElementById('motion-toggle');
+        if (motionToggle) {
+            motionToggle.textContent=motion?'Pause motion':'Play motion';
+            motionToggle.onclick=e=>{motion=!motion;document.body.classList.toggle('motion-paused',!motion);if(!motion){map.stop();ParticleSystem.stop()}else if(ExplorationManager.currentContinent)ParticleSystem.start(ExplorationManager.currentContinent.name);e.target.textContent=motion?'Pause motion':'Play motion'};
+        }
         continents.forEach((continent, index) => {
             const isVisited = visitedContinents.has(continent.name);
             const continentIcon = L.divIcon({
