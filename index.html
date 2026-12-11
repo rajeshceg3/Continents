@@ -3,39 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
-    <title>Continent Guide</title>
+    <title>Continents</title>
+    <meta name="description" content="Continents - a warm paper map of the seven lands. Tap a marker, walk each continent in seven small steps.">
 
-    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <script src="vendor/leaflet/leaflet.js"></script>
-    <script src="vendor/leaflet/L.Terminator.js"></script>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css" />
+    <script src="vendor/maplibre/maplibre-gl.js"></script>
+    <script src="vendor/ne50m_land.js"></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/atlas.css">
 </head>
 <body>
 
-    <div id="welcome-screen">
-        <h1 id="welcome-title">Continent Guide</h1>
-        <p id="welcome-subtitle">Journey through the seven continents. Discover the beauty, culture, and stories that make our planet unique.</p>
-        <button id="begin-button">
-            <span>Explore the Map</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </button>
-    </div>
+    <header id="masthead" aria-label="Continents">
+        <h1 id="masthead-title">Continents</h1>
+        <p id="masthead-sub">seven lands, one home</p>
+    </header>
 
-    <button id="atlas-toggle" aria-expanded="false" aria-controls="guide-toolbar" hidden>Atlas <span aria-hidden="true">＋</span></button>
-    <section id="guide-toolbar" aria-label="Atlas tools" hidden inert><header class="atlas-heading"><div><h1>Continent Guide</h1><p>A seven-continent map guide</p></div><button id="atlas-close" aria-label="Close Atlas">×</button></header><h2>Choose a continent</h2><div id="continent-choices"></div><input id="continent-picker" type="hidden"><h2>Map tools</h2><nav aria-label="Guide controls"><button id="reset-map">Reset map</button><button id="theme-toggle">Dark UI</button><button id="motion-toggle">Pause motion</button><button id="passport-btn" aria-label="Open Passport">Passport</button><button id="mute-btn" aria-label="Sound on">Sound on</button></nav><div id="atlas-zoom"></div></section>
+    <nav id="continent-rail" aria-label="Continents"></nav>
+    <button id="atlas-toggle" aria-expanded="false" aria-controls="guide-toolbar" hidden>Atlas · pick a continent</button>
+    <section id="guide-toolbar" aria-label="Atlas tools" hidden inert><header class="atlas-heading"><div><h1>Continents</h1><p>A seven-continent field guide</p></div><button id="atlas-close" aria-label="Close Atlas">×</button></header><h2>Choose a continent</h2><div id="continent-choices"></div><input id="continent-picker" type="hidden"><h2>Map tools</h2><nav aria-label="Guide controls"><button id="reset-map">Reset map</button><button id="theme-toggle">Dark UI</button><button id="notes-btn" aria-label="Open notes">Notes</button><button id="passport-btn" aria-label="Open Passport">Passport</button><button id="mute-btn" aria-label="Sound on">Sound on</button></nav><div id="atlas-zoom"></div></section>
     <div id="app-shell" inert aria-hidden="true">
         <div id="map">
             <div id="loader" class="loader" role="status" aria-live="polite">
                 <span class="sr-only">Loading map...</span>
             </div>
-
-            <!-- Custom Controls -->
             <div class="map-controls">
                 <button id="zoom-in" aria-label="Zoom in">
                     <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -57,7 +51,6 @@
                 <p id="sidebar-desc">Description placeholder.</p>
             </div>
             <div class="content-body" id="sidebar-content">
-                <!-- Content -->
             </div>
         </aside>
 
@@ -71,7 +64,6 @@
                 <p id="sheet-desc">Description placeholder.</p>
             </div>
             <div class="content-body" id="sheet-content">
-                <!-- Content -->
             </div>
         </section>
     </div>
@@ -83,35 +75,45 @@
             </button>
             <div class="passport-header">
                 <h2>Explorer Passport</h2>
-                <p>Collect stamps from all 7 continents to complete your journey.</p>
+                <p>Collect stamps from all 7 continents.</p>
             </div>
             <div class="passport-grid" id="passport-grid">
-                <!-- Stamps will be injected here -->
             </div>
             <div class="passport-progress">
                 <div class="progress-bar"><div class="progress-fill" id="passport-progress-fill" style="width: 0%"></div></div>
                 <p id="passport-status">0 / 7 Collected</p>
             </div>
-
-            <!-- Journal View (Hidden by default) -->
             <div id="passport-journal-view" style="display: none; animation: fadeInUp 0.4s ease-out;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
                     <button id="journal-back-btn" class="nav-btn secondary" style="padding: 8px 16px; font-size: 0.85rem;">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back
                     </button>
                     <h3 id="journal-title" style="margin: 0; font-size: 1.5rem;">Journal</h3>
-                    <div style="width: 60px;"></div> <!-- Spacer -->
+                    <div style="width: 60px;"></div>
                 </div>
                 <div class="journal-content">
                     <p style="margin-bottom: 12px; color: var(--text-light);">Your notes stay in this browser only:</p>
-                    <textarea id="journal-textarea" class="journal-textarea" placeholder="What did you discover?"></textarea>
+                    <textarea id="journal-textarea" class="journal-textarea" placeholder="What did you see?"></textarea>
                     <button id="journal-save-btn" class="nav-btn primary" style="width: 100%; margin-top: 24px; justify-content: center;">Save Entry</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Lightbox Container -->
+    <div id="notes-modal" aria-hidden="true">
+        <div class="passport-container">
+            <button class="close-notes" aria-label="Close notes">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="passport-header">
+                <h2>Field notes</h2>
+                <p>Quiet credits, kept off the trail.</p>
+            </div>
+            <div class="notes-body">
+                <p>Background reading: Britannica and Wikipedia. Place ambience is synthesized in your browser. Stamps and journal entries stay on this device.</p>
+            </div>
+        </div>
+    </div>
     <div id="lightbox" aria-hidden="true">
         <div class="lightbox-close" role="button" tabindex="0" aria-label="Close Lightbox">
             <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -124,3 +126,4 @@
     <script src="js/chrome.js"></script>
 </body>
 </html>
+
