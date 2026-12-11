@@ -5,6 +5,11 @@
  const zoom=document.querySelector('.map-controls');document.getElementById('atlas-zoom').appendChild(zoom);
  toggle.addEventListener('click',()=>{if(!panel.hidden){close();return}document.dispatchEvent(new Event('close-guide'));panel.hidden=false;panel.inert=false;toggle.setAttribute('aria-expanded','true');document.getElementById('atlas-close').focus()});
  document.getElementById('atlas-close').addEventListener('click',()=>close());
+ const notes=document.getElementById('notes-modal'),notesBtn=document.getElementById('notes-btn'),notesClose=document.querySelector('#notes-modal .close-notes');
+ const setNotes=(open)=>{notes.classList.toggle('active',open);notes.setAttribute('aria-hidden',open?'false':'true');notesBtn.setAttribute('aria-expanded',open?'true':'false');if(open)notesClose.focus()};
+ notesBtn.addEventListener('click',()=>setNotes(!notes.classList.contains('active')));
+ notesClose.addEventListener('click',()=>setNotes(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&notes.classList.contains('active')){e.preventDefault();setNotes(false);notesBtn.focus()}});
  document.addEventListener('close-atlas',()=>close(false));
  document.addEventListener('keydown',e=>{
   if(e.defaultPrevented||document.querySelector('#passport-modal.active,#lightbox.active'))return;
