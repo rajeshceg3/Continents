@@ -18,6 +18,12 @@
 </head>
 <body>
 
+    <div id="welcome-screen">
+        <h1 id="welcome-title">Continents</h1>
+        <p id="welcome-subtitle">seven lands, one home</p>
+        <button id="begin-button" type="button">Begin</button>
+    </div>
+
     <header id="masthead" aria-label="Continents">
         <h1 id="masthead-title">Continents</h1>
         <p id="masthead-sub">seven lands, one home</p>
@@ -25,7 +31,7 @@
 
     <nav id="continent-rail" aria-label="Continents"></nav>
     <button id="atlas-toggle" aria-expanded="false" aria-controls="guide-toolbar" hidden>Atlas · pick a continent</button>
-    <section id="guide-toolbar" aria-label="Atlas tools" hidden inert><header class="atlas-heading"><div><h1>Continents</h1><p>A seven-continent field guide</p></div><button id="atlas-close" aria-label="Close Atlas">×</button></header><h2>Choose a continent</h2><div id="continent-choices"></div><input id="continent-picker" type="hidden"><h2>Map tools</h2><nav aria-label="Guide controls"><button id="reset-map">Reset map</button><button id="theme-toggle">Dark UI</button><button id="notes-btn" aria-label="Open notes">Notes</button><button id="passport-btn" aria-label="Open Passport">Passport</button><button id="mute-btn" aria-label="Sound on">Sound on</button></nav><div id="atlas-zoom"></div></section>
+    <section id="guide-toolbar" aria-label="Atlas tools" hidden inert><header class="atlas-heading"><div><h1>Continents</h1><p>A seven-continent field guide</p></div><button id="atlas-close" aria-label="Close Atlas">×</button></header><h2>Choose a continent</h2><div id="continent-choices"></div><input id="continent-picker" type="hidden"><h2>Map tools</h2><nav aria-label="Guide controls"><button id="reset-map">Reset map</button><button id="theme-toggle">Dark UI</button><button id="motion-toggle">Pause motion</button><button id="notes-btn" aria-label="Open notes">Notes</button><button id="passport-btn" aria-label="Open Passport">Passport</button><button id="mute-btn" aria-label="Sound on">Sound on</button></nav><div id="atlas-zoom"></div></section>
     <div id="app-shell" inert aria-hidden="true">
         <div id="map">
             <div id="loader" class="loader" role="status" aria-live="polite">
